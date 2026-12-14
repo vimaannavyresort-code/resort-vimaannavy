@@ -90,3 +90,88 @@ commentForm.addEventListener('submit', function (e) {
 // เริ่มทำงานเมื่อเปิดหน้าเว็บ
 updateRoomStatusDisplay();
 loadSavedComments();
+
+
+
+
+
+
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyp8yXAa5VdSWPet_c6r3GmFrJ1IJ6cboT56ezmLPzI5_wTIgctZWUrYauEdFYFhzGM/exec";
+
+const commentForm = document.getElementById('comment-form');
+const commentList = document.getElementById('comment-list');
+
+async function loadComments() {
+  if (!commentList) return;
+  commentList.innerHTML = "<p>กำลังโหลดความคิดเห็น...</p>";
+
+  try {
+    const response = await fetch(SCRIPT_URL);
+    const comments = await response.json();
+
+    commentList.innerHTML = "";
+    if (comments.length === 0) {
+      commentList.innerHTML = "<p>ยังไม่มีความคิดเห็น เป็นคนแรกที่รีวิวได้เลยครับ!</p>";
+      return;
+    }
+
+    comments.reverse().forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'comment-item';
+      div.innerHTML = `
+        <strong>${escapeHTML(item.name)}</strong> <small style="color:#666;">(${escapeHTML(item.timestamp)})</small>
+        <p style="margin-top:4px;">${escapeHTML(item.comment)}</p>
+      `;
+      commentList.appendChild(div);
+    });
+  } catch (error) {
+    commentList.innerHTML = "<p>ไม่สามารถโหลดความคิดเห็นได้ในขณะนี้</p>";
+  }
+}
+
+if (commentForm) {
+  commentForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const nameInput = document.getElementById('comment-name') || commentForm.querySelector('input');
+    const textInput = document.getElementById('comment-text') || commentForm.querySelector('textarea');
+    const submitBtn = commentForm.querySelector('button[type="submit"]');
+
+    const name = nameInput.value.trim();
+    const comment = textInput.value.trim();
+    if (!name || !comment) return;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "กำลังส่ง...";
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, comment })
+      });
+
+      nameInput.value = "";
+      textInput.value = "";
+
+      setTimeout(() => {
+        loadComments();
+        submitBtn.disabled = false;
+        submitBtn.textContent = "ส่งความคิดเห็น";
+      }, 1500);
+    } catch (error) {
+      alert("เกิดข้อผิดพลาดในการส่งข้อความ กรุณาลองใหม่ครับ");
+      submitBtn.disabled = false;
+      submitBtn.textContent = "ส่งความคิดเห็น";
+    }
+  });
+}
+
+function escapeHTML(str) {
+  return String(str).replace(/[&<>'"]/g, tag => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+  }[tag]));
+}
+
+loadComments();
