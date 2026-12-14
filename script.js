@@ -21,29 +21,26 @@ function updateRoomStatusDisplay() {
   });
 }
 
-// 2. ระบบเพิ่มคอมเมนต์และบันทึกลง LocalStorage ของเบราว์เซอร์
+// 2. ระบบคอมเมนต์เชื่อมต่อ Google Sheets (ผ่าน Google Apps Script Web App)
+const SCRIPT_URL = "วาง_URL_ของเว็บแอป_ตรงนี้";
 const commentForm = document.getElementById('comment-form');
 const commentList = document.getElementById('comment-list');
 
-// โหลดคอมเมนต์ที่เคยบันทึกไว้ในเครื่อง (ถ้ามี)
-function loadSavedComments() {
-  const saved = JSON.parse(localStorage.getItem('resort_comments')) || [];
-  saved.forEach(item => renderComment(item.name, item.message, item.date));
-}
-
 function renderComment(name, message, date) {
+  if (!commentList) return;
+
   const div = document.createElement('div');
   div.className = 'comment-item';
-  
+
   const header = document.createElement('div');
   header.className = 'comment-header';
-  
+
   const strong = document.createElement('strong');
   strong.textContent = name;
-  
+
   const span = document.createElement('span');
   span.textContent = date;
-  
+
   const p = document.createElement('p');
   p.textContent = message;
 
@@ -51,127 +48,89 @@ function renderComment(name, message, date) {
   header.appendChild(span);
   div.appendChild(header);
   div.appendChild(p);
-  
+
   commentList.prepend(div);
 }
 
-commentForm.addEventListener('submit', function (e) {
-  e.preventDefault();
+// โหลดคอมเมนต์ทั้งหมดจาก Google Sheets มาแสดงบนหน้าเว็บ
+async function loadSavedComments() {
+  if (!commentList || !SCRIPT_URL || SCRIPT_URL.includes("https://script.google.com/macros/s/AKfycbyp8yXAa5VdSWPet_c6r3GmFrJ1IJ6cboT56ezmLPzI5_wTIgctZWUrYauEdFYFhzGM/exec")) return;
 
-  const nameInput = document.getElementById('guest-name');
-  const messageInput = document.getElementById('guest-message');
-
-  const name = nameInput.value.trim();
-  const message = messageInput.value.trim();
-  if (!name || !message) return;
-
-  const now = new Date();
-  const dateStr = now.toLocaleDateString('th-TH', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit'
-  });
-
-  // แสดงผลบนหน้าเว็บ
-  renderComment(name, message, dateStr);
-
-  // บันทึกลง LocalStorage
-  const saved = JSON.parse(localStorage.getItem('resort_comments')) || [];
-  saved.push({ name, message, date: dateStr });
-  localStorage.setItem('resort_comments', JSON.stringify(saved));
-
-  // ล้างช่องกรอกข้อมูล
-  nameInput.value = '';
-  messageInput.value = '';
-});
-
-// เริ่มทำงานเมื่อเปิดหน้าเว็บ
-updateRoomStatusDisplay();
-loadSavedComments();
-
-
-
-
-
-
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyp8yXAa5VdSWPet_c6r3GmFrJ1IJ6cboT56ezmLPzI5_wTIgctZWUrYauEdFYFhzGM/exec";
-
-const commentForm = document.getElementById('comment-form');
-const commentList = document.getElementById('comment-list');
-
-async function loadComments() {
-  if (!commentList) return;
-  commentList.innerHTML = "<p>กำลังโหลดความคิดเห็น...</p>";
+  commentList.innerHTML = '<p class="comment-loading">กำลังโหลดความคิดเห็น...</p>';
 
   try {
     const response = await fetch(SCRIPT_URL);
     const comments = await response.json();
 
-    commentList.innerHTML = "";
-    if (comments.length === 0) {
-      commentList.innerHTML = "<p>ยังไม่มีความคิดเห็น เป็นคนแรกที่รีวิวได้เลยครับ!</p>";
+    commentList.innerHTML = '';
+    if (!Array.isArray(comments) || comments.length === 0) {
+      commentList.innerHTML = '<p class="comment-empty">ยังไม่มีความคิดเห็น เป็นคนแรกที่รีวิวได้เลยครับ</p>';
       return;
     }
 
-    comments.reverse().forEach(item => {
-      const div = document.createElement('div');
-      div.className = 'comment-item';
-      div.innerHTML = `
-        <strong>${escapeHTML(item.name)}</strong> <small style="color:#666;">(${escapeHTML(item.timestamp)})</small>
-        <p style="margin-top:4px;">${escapeHTML(item.comment)}</p>
-      `;
-      commentList.appendChild(div);
+    // เรียงตามลำดับจากตาราง เพื่อให้ prepend แสดงคอมเมนต์ล่าสุดไว้ด้านบนสุด
+    comments.forEach(item => {
+      renderComment(
+        item.name || 'ผู้เข้าพัก',
+        item.comment || '',
+        item.timestamp || ''
+      );
     });
   } catch (error) {
-    commentList.innerHTML = "<p>ไม่สามารถโหลดความคิดเห็นได้ในขณะนี้</p>";
+    commentList.innerHTML = '<p class="comment-error">ไม่สามารถโหลดความคิดเห็นได้ในขณะนี้</p>';
   }
 }
 
 if (commentForm) {
-  commentForm.addEventListener('submit', async (e) => {
+  commentForm.addEventListener('submit', async function (e) {
     e.preventDefault();
 
-    const nameInput = document.getElementById('comment-name') || commentForm.querySelector('input');
-    const textInput = document.getElementById('comment-text') || commentForm.querySelector('textarea');
+    const nameInput = document.getElementById('guest-name');
+    const messageInput = document.getElementById('guest-message');
     const submitBtn = commentForm.querySelector('button[type="submit"]');
 
-    const name = nameInput.value.trim();
-    const comment = textInput.value.trim();
-    if (!name || !comment) return;
+    const name = nameInput ? nameInput.value.trim() : '';
+    const message = messageInput ? messageInput.value.trim() : '';
+    if (!name || !message) return;
 
-    submitBtn.disabled = true;
-    submitBtn.textContent = "กำลังส่ง...";
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('th-TH', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.dataset.originalText = submitBtn.textContent;
+      submitBtn.textContent = 'กำลังส่ง...';
+    }
 
     try {
       await fetch(SCRIPT_URL, {
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, comment })
+        body: JSON.stringify({ name, comment: message })
       });
 
-      nameInput.value = "";
-      textInput.value = "";
-
-      setTimeout(() => {
-        loadComments();
-        submitBtn.disabled = false;
-        submitBtn.textContent = "ส่งความคิดเห็น";
-      }, 1500);
+      // แสดงผลทันทีบนหน้าเว็บ พร้อมล้างช่องกรอกข้อมูล
+      renderComment(name, message, dateStr);
+      if (nameInput) nameInput.value = '';
+      if (messageInput) messageInput.value = '';
     } catch (error) {
-      alert("เกิดข้อผิดพลาดในการส่งข้อความ กรุณาลองใหม่ครับ");
-      submitBtn.disabled = false;
-      submitBtn.textContent = "ส่งความคิดเห็น";
+      alert('เกิดข้อผิดพลาดในการส่งข้อความ กรุณาลองใหม่อีกครั้งครับ');
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = submitBtn.dataset.originalText || 'ส่งความคิดเห็น';
+      }
     }
   });
 }
 
-function escapeHTML(str) {
-  return String(str).replace(/[&<>'"]/g, tag => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
-  }[tag]));
-}
-
-loadComments();
+// เริ่มทำงานเมื่อเปิดหน้าเว็บ
+updateRoomStatusDisplay();
+loadSavedComments();
