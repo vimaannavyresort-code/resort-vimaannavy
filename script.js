@@ -22,7 +22,7 @@ function updateRoomStatusDisplay() {
 }
 
 // 2. ระบบคอมเมนต์เชื่อมต่อ Google Sheets (ผ่าน Google Apps Script Web App)
-const SCRIPT_URL = "วาง_URL_ของเว็บแอป_ตรงนี้";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyp8yXAa5VdSWPet_c6r3GmFrJ1IJ6cboT56ezmLPzI5_wTIgctZWUrYauEdFYFhzGM/exec";
 const commentForm = document.getElementById('comment-form');
 const commentList = document.getElementById('comment-list');
 
