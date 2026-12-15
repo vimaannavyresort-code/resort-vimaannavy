@@ -131,6 +131,48 @@ if (commentForm) {
   });
 }
 
+
+
+
+
+
+
+
+
+
+
+// 3. ระบบตัวการ์ตูนพูดวนซ้ำเมื่อคลิก
+const mascotBtn = document.getElementById('mascot-btn');
+const mascotBubble = document.getElementById('mascot-bubble');
+
+const mascotMessages = [
+  "ยินดีต้อนรับสู่ วิมานนาวีรีสอร์ท ครับ! 🌴",
+  "ห้องพักเงียบสงบ บรรยากาศเป็นส่วนตัวสุด ๆ",
+  "ใกล้ถนนสุขุมวิท บ้านฉาง เดินทางสะดวก มีที่จอดรถพร้อม 🚗",
+  "เลื่อนดูห้องว่างและเบอร์โทรจองด้านล่างได้เลยนะครับ 📞"
+];
+
+let mascotIndex = 0;
+let mascotTimer = null;
+
+if (mascotBtn && mascotBubble) {
+  mascotBtn.addEventListener('click', () => {
+    mascotBubble.textContent = mascotMessages[mascotIndex];
+    mascotBubble.classList.add('show');
+
+    // วนไปประโยคถัดไป และกลับไปเริ่มประโยคแรกเมื่อครบ
+    mascotIndex = (mascotIndex + 1) % mascotMessages.length;
+
+    // รีเซ็ตเวลานับถอยหลังหากกดซ้ำต่อเนื่อง
+    clearTimeout(mascotTimer);
+
+    // หายไปเองเมื่อครบ 3.5 วินาที (3500 มิลลิวินาที)
+    mascotTimer = setTimeout(() => {
+      mascotBubble.classList.remove('show');
+    }, 3500);
+  });
+}
+
 // เริ่มทำงานเมื่อเปิดหน้าเว็บ
 updateRoomStatusDisplay();
 loadSavedComments();
