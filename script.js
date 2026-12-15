@@ -170,7 +170,7 @@ if (mascotBtn && mascotBubble) {
     // หายไปเองเมื่อครบ 3.5 วินาที (3500 มิลลิวินาที)
     mascotTimer = setTimeout(() => {
       mascotBubble.classList.remove('show');
-    }, 3500);
+    }, 4500);
   });
 }
 
