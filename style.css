@@ -343,3 +343,58 @@ footer {
     font-size: 1.8rem;
   }
 }
+
+
+
+
+
+
+
+
+
+/* ตัวการ์ตูนและกล่องคำพูดมุมขวาล่าง */
+.mascot-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.mascot-img {
+  width: 75px;          /* ปรับขนาดความกว้างตัวการ์ตูนตรงนี้ */
+  height: auto;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25));
+}
+
+.mascot-img:hover {
+  transform: scale(1.08);
+}
+
+.mascot-bubble {
+  background: #ffffff;
+  color: #1f2937;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border-bottom-right-radius: 2px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e5e7eb;
+  font-size: 0.9rem;
+  max-width: 220px;
+  margin-bottom: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.mascot-bubble.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
