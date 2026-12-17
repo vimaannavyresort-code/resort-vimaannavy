@@ -456,7 +456,7 @@ body {
 .lava-blob {
   position: absolute;
   height: auto;
-  opacity: 0.35;
+  opacity: 0.7;
   pointer-enents: none;
   will-change: transform;
 }
@@ -504,7 +504,4 @@ body {
   50% { transform: translate(-35px, 140px) scale(1.15); }
 }
 
-@keyframes floatWax4 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(45px, -150px) scale(0.95); }
-}
+
