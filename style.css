@@ -50,7 +50,7 @@ body {
 .hero {
   background: linear-gradient(rgba(20, 40, 30, 0.6), rgba(20, 40, 30, 0.6)),
               url('vimaan_main.jxl') center/cover no-repeat;
-  color: #ffffff;
+  color: #b6c4f0;
   text-align: center;
   padding: 6rem 1.5rem;
 }
