@@ -491,8 +491,8 @@ body {
 .blob-4 {
   width: 105px;
 
-  right: 15%;
-  bottom: 10px;
+  left: 15%;
+  bottom: 30px;
   animation: floatWax2 5s ease-in-out infinite;
 }
 
