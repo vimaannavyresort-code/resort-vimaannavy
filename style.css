@@ -433,3 +433,28 @@ footer {
 }
 
 
+
+
+/* พื้นหลังหลักของหน้าเว็บ (บริเวณที่เมาส์ชี้) แบบโคมไฟลาวา */
+@keyframes lavaMove {
+  0% {
+    background-position: 0% 50%, 100% 50%, 50% 0%;
+  }
+  50% {
+    background-position: 100% 20%, 0% 80%, 50% 100%;
+  }
+  100% {
+    background-position: 0% 50%, 100% 50%, 50% 0%;
+  }
+}
+
+body {
+  background-color: #fc4103;
+  background-image:
+    radial-gradient(circle at 15% 25%, rgba(14, 165, 233, 0.28) 0%, transparent 55%),
+    radial-gradient(circle at 85% 75%, rgba(20, 184, 166, 0.25) 0%, transparent 55%),
+    radial-gradient(circle at 50% 50%, rgba(30, 58, 138, 0.18) 0%, transparent 65%);
+  background-size: 200% 200%;
+  background-attachment: fixed;
+  animation: lavaMove 12s ease-in-out infinite;
+}
