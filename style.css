@@ -463,40 +463,30 @@ body {
 
 /* ตั้งขนาด ตำแหน่งเริ่มต้น และสีของแต่ละก้อน (สีไม่เปลี่ยน) */
 .blob-1 {
-  width: 180px;
-  height: 180px;
-  background: #fcfcfc; /* ฟ้าทะเล */
+  width: 300px;
+
   left: 10%;
   bottom: -60px;
   animation: floatWax1 18s ease-in-out infinite;
 }
 
 .blob-2 {
-  width: 220px;
-  height: 220px;
-  background: #fcfcfc; /* เขียวน้ำทะเล */
+  width: 125px;
+
   right: 12%;
   bottom: -80px;
   animation: floatWax2 22s ease-in-out infinite;
 }
 
 .blob-3 {
-  width: 140px;
-  height: 140px;
-  background: #fcfcfc; /* ฟ้าอมน้ำเงิน */
+  width: 150px;
+
   left: 45%;
   top: 20%;
   animation: floatWax3 16s ease-in-out infinite;
 }
 
-.blob-4 {
-  width: 160px;
-  height: 160px;
-  background: #fcfcfc; /* ฟ้าเข้มขึ้นอีกนิด */
-  right: 30%;
-  top: 55%;
-  animation: floatWax4 20s ease-in-out infinite;
-}
+
 
 /* การลอยขึ้น-ลงและส่ายไปมาเหมือนขี้ผึ้งในโคมไฟ */
 @keyframes floatWax1 {
