@@ -12,7 +12,7 @@ body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   line-height: 1.6;
   color: #2d3748;
-  background-color: #2803fc;
+  background-color: #03adfc;
 }
 
 /* Navbar */
@@ -465,7 +465,7 @@ body {
 .blob-1 {
   width: 180px;
   height: 180px;
-  background: #38bdf8; /* ฟ้าทะเล */
+  background: #e6e8f2; /* ฟ้าทะเล */
   left: 10%;
   bottom: -60px;
   animation: floatWax1 18s ease-in-out infinite;
@@ -474,7 +474,7 @@ body {
 .blob-2 {
   width: 220px;
   height: 220px;
-  background: #2dd4bf; /* เขียวน้ำทะเล */
+  background: #e6e8f2; /* เขียวน้ำทะเล */
   right: 12%;
   bottom: -80px;
   animation: floatWax2 22s ease-in-out infinite;
@@ -483,7 +483,7 @@ body {
 .blob-3 {
   width: 140px;
   height: 140px;
-  background: #60a5fa; /* ฟ้าอมน้ำเงิน */
+  background: #e6e8f2; /* ฟ้าอมน้ำเงิน */
   left: 45%;
   top: 20%;
   animation: floatWax3 16s ease-in-out infinite;
@@ -492,7 +492,7 @@ body {
 .blob-4 {
   width: 160px;
   height: 160px;
-  background: #0ea5e9; /* ฟ้าเข้มขึ้นอีกนิด */
+  background: #e6e8f2; /* ฟ้าเข้มขึ้นอีกนิด */
   right: 30%;
   top: 55%;
   animation: floatWax4 20s ease-in-out infinite;
