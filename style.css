@@ -398,3 +398,22 @@ footer {
   visibility: visible;
   transform: translateY(0);
 }
+
+
+
+
+
+
+
+/* เอฟเฟกต์พื้นหลังโคมไฟลาวา (Lava Lamp) */
+@keyframes lavaMove {
+  0% {
+    background-position: 0% 50%, 100% 50%, 50% 0%;
+  }
+  50% {
+    background-position: 100% 20%, 0% 80%, 50% 100%;
+  }
+  100% {
+    background-position: 0% 50%, 100% 50%, 50% 0%;
+  }
+}
