@@ -129,7 +129,7 @@ h2 {
 }
 
 .rate-card {
-  background: #03adfc;
+  background: #fcfcfc;
   border: 1px solid #e2e8f0;
   border-radius: 10px;
   padding: 1.75rem;
@@ -173,7 +173,7 @@ h2 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 2rem;
-  background: #03adfc;
+  background: #fcfcfc;
   padding: 1.5rem;
   border-radius: 10px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.05);
