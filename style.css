@@ -12,7 +12,7 @@ body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   line-height: 1.6;
   color: #2d3748;
-  background-color: #ffffff;
+  background-color: #2803fc;
 }
 
 /* Navbar */
@@ -456,7 +456,7 @@ body {
 .lava-blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(9px); /* ปรับเป็น 0px ถ้าอยากได้ขอบคมชัดแบบหยดขี้ผึ้ง */
+  filter: blur(0px); /* ปรับเป็น 0px ถ้าอยากได้ขอบคมชัดแบบหยดขี้ผึ้ง */
   opacity: 0.35;
   will-change: transform;
 }
