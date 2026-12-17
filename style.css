@@ -491,7 +491,7 @@ body {
 .blob-4 {
   width: 105px;
 
-  right: 12%;
+  right: 25%;
   bottom: -80px;
   animation: floatWax2 22s ease-in-out infinite;
 }
@@ -526,7 +526,7 @@ body {
 
 @keyframes floatWax4 {
   0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(-20px, 220px) scale(0.5); }
+  50% { transform: translate(-20px, 180px) scale(0.5); }
 }
 
 @keyframes floatWax5 {
