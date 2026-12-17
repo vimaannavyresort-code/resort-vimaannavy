@@ -471,7 +471,7 @@ body {
 }
 
 .blob-2 {
-  width: 175px;
+  width: 105px;
 
   right: 12%;
   bottom: -80px;
@@ -479,7 +479,25 @@ body {
 }
 
 .blob-3 {
-  width: 280px;
+  width: 200px;
+
+  left: 45%;
+  top: 20%;
+  animation: floatWax3 16s ease-in-out infinite;
+}
+
+
+
+.blob-4 {
+  width: 105px;
+
+  right: 12%;
+  bottom: -80px;
+  animation: floatWax2 22s ease-in-out infinite;
+}
+
+.blob-5 {
+  width: 150px;
 
   left: 45%;
   top: 20%;
@@ -503,5 +521,18 @@ body {
   0%, 100% { transform: translate(0, 0) scale(1); }
   50% { transform: translate(-35px, 140px) scale(1.15); }
 }
+
+
+
+@keyframes floatWax4 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-20px, 220px) scale(0.5); }
+}
+
+@keyframes floatWax5 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(250px, -15px) scale(1.35); }
+}
+
 
 
