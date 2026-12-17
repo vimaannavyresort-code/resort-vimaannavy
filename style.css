@@ -455,7 +455,7 @@ body {
 
 .lava-blob {
   position: absolute;
-  border-radius: 50%;
+
   filter: blur(0px); /* ปรับเป็น 0px ถ้าอยากได้ขอบคมชัดแบบหยดขี้ผึ้ง */
   opacity: 0.35;
   will-change: transform;
