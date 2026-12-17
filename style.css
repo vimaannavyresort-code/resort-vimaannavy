@@ -435,26 +435,86 @@ footer {
 
 
 
-/* พื้นหลังหลักของหน้าเว็บ (บริเวณที่เมาส์ชี้) แบบโคมไฟลาวา */
-@keyframes lavaMove {
-  0% {
-    background-position: 0% 50%, 100% 50%, 50% 0%;
-  }
-  50% {
-    background-position: 100% 20%, 0% 80%, 50% 100%;
-  }
-  100% {
-    background-position: 0% 50%, 100% 50%, 50% 0%;
-  }
+
+
+
+/* พื้นหลังหลักสีนิ่ง ไม่เปลี่ยนสี */
+body {
+  position: relative;
+  overflow-x: hidden;
 }
 
-body {
-  background-color: #fc4103;
-  background-image:
-    radial-gradient(circle at 15% 25%, rgba(14, 165, 233, 0.28) 0%, transparent 55%),
-    radial-gradient(circle at 85% 75%, rgba(20, 184, 166, 0.25) 0%, transparent 55%),
-    radial-gradient(circle at 50% 50%, rgba(30, 58, 138, 0.18) 0%, transparent 65%);
-  background-size: 200% 200%;
-  background-attachment: fixed;
-  animation: lavaMove 5s ease-in-out infinite;
+/* เลเยอร์ก้อนขี้ผึ้งลอยด้านหลังสุด */
+.lava-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lava-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(9px); /* ปรับเป็น 0px ถ้าอยากได้ขอบคมชัดแบบหยดขี้ผึ้ง */
+  opacity: 0.35;
+  will-change: transform;
+}
+
+/* ตั้งขนาด ตำแหน่งเริ่มต้น และสีของแต่ละก้อน (สีไม่เปลี่ยน) */
+.blob-1 {
+  width: 180px;
+  height: 180px;
+  background: #38bdf8; /* ฟ้าทะเล */
+  left: 10%;
+  bottom: -60px;
+  animation: floatWax1 18s ease-in-out infinite;
+}
+
+.blob-2 {
+  width: 220px;
+  height: 220px;
+  background: #2dd4bf; /* เขียวน้ำทะเล */
+  right: 12%;
+  bottom: -80px;
+  animation: floatWax2 22s ease-in-out infinite;
+}
+
+.blob-3 {
+  width: 140px;
+  height: 140px;
+  background: #60a5fa; /* ฟ้าอมน้ำเงิน */
+  left: 45%;
+  top: 20%;
+  animation: floatWax3 16s ease-in-out infinite;
+}
+
+.blob-4 {
+  width: 160px;
+  height: 160px;
+  background: #0ea5e9; /* ฟ้าเข้มขึ้นอีกนิด */
+  right: 30%;
+  top: 55%;
+  animation: floatWax4 20s ease-in-out infinite;
+}
+
+/* การลอยขึ้น-ลงและส่ายไปมาเหมือนขี้ผึ้งในโคมไฟ */
+@keyframes floatWax1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -260px) scale(1.12); }
+}
+
+@keyframes floatWax2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-50px, -220px) scale(0.92); }
+}
+
+@keyframes floatWax3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-35px, 140px) scale(1.15); }
+}
+
+@keyframes floatWax4 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(45px, -150px) scale(0.95); }
 }
