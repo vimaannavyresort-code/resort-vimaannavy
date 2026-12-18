@@ -543,7 +543,7 @@ body {
 
 @keyframes floatWax6 {
   0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(250px, -50px) scale(0.5); }
+  50% { transform: translate(250px, 50px) scale(0.5); }
 }
 
 
