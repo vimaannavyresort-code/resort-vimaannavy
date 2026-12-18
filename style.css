@@ -504,6 +504,14 @@ body {
   animation: floatWax3 7.5s ease-in-out infinite;
 }
 
+.blob-6 {
+  width: 130px;
+
+  right: 15%;
+  bottom: -30px;
+  animation: floatWax2 5s ease-in-out infinite;
+}
+
 
 
 /* การลอยขึ้น-ลงและส่ายไปมาเหมือนขี้ผึ้งในโคมไฟ */
@@ -531,6 +539,11 @@ body {
 @keyframes floatWax5 {
   0%, 100% { transform: translate(0, 5) scale(1); }
   50% { transform: translate(-200px, 350px) scale(1.35); }
+}
+
+@keyframes floatWax6 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-250px, -50px) scale(0.5); }
 }
 
 
