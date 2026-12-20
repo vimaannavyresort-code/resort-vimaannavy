@@ -463,7 +463,7 @@ body {
 
 /* ตั้งขนาด ตำแหน่งเริ่มต้น และสีของแต่ละก้อน (สีไม่เปลี่ยน) */
 .blob-1 {
-  width: 550px;
+  width: 750px;
 
   left: 10%;
   bottom: -60px;
@@ -479,7 +479,7 @@ body {
 }
 
 .blob-3 {
-  width: 105px;
+  width: 75px;
 
   left: 45%;
   top: 20%;
@@ -497,7 +497,7 @@ body {
 }
 
 .blob-5 {
-  width: 85px;
+  width: 45px;
 
   right: 45%;
   bottom: 20%;
