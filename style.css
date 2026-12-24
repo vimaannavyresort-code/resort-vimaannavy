@@ -548,3 +548,49 @@ body {
 
 
 
+
+
+
+
+
+
+
+
+.rating-input {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.star-picker {
+  display: inline-flex;
+  gap: 0.2rem;
+}
+
+.star-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  color: #cbd5e0;
+  padding: 0 2px;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.star-btn.active,
+.star-btn:hover {
+  color: #f59e0b;
+  transform: scale(1.1);
+}
+
+.comment-rating {
+  color: #f59e0b;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  margin-bottom: 0.35rem;
+}
+
+
+
