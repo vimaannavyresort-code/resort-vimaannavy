@@ -177,3 +177,156 @@ if (mascotBtn && mascotBubble) {
 // เริ่มทำงานเมื่อเปิดหน้าเว็บ
 updateRoomStatusDisplay();
 loadSavedComments();
+
+
+
+
+
+
+
+
+const SCRIPT_URL = "วาง_URL_ของเว็บแอป_ตรงนี้";
+const commentForm = document.getElementById('comment-form');
+const commentList = document.getElementById('comment-list');
+const starButtons = document.querySelectorAll('#star-picker .star-btn');
+const ratingInput = document.getElementById('guest-rating');
+
+let selectedRating = 5;
+
+function paintStars(value) {
+  starButtons.forEach(btn => {
+    const v = Number(btn.dataset.value);
+    btn.classList.toggle('active', v <= value);
+  });
+}
+
+starButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    selectedRating = Math.min(5, Math.max(1, Number(btn.dataset.value) || 5));
+    if (ratingInput) ratingInput.value = String(selectedRating);
+    paintStars(selectedRating);
+  });
+});
+
+function formatStars(rating) {
+  const safe = Math.min(5, Math.max(1, Math.round(Number(rating) || 5)));
+  return '★'.repeat(safe) + '☆'.repeat(5 - safe);
+}
+
+function renderComment(name, message, date, rating = 5) {
+  if (!commentList) return;
+
+  const div = document.createElement('div');
+  div.className = 'comment-item';
+
+  const header = document.createElement('div');
+  header.className = 'comment-header';
+
+  const strong = document.createElement('strong');
+  strong.textContent = name;
+
+  const span = document.createElement('span');
+  span.textContent = date;
+
+  const ratingEl = document.createElement('div');
+  ratingEl.className = 'comment-rating';
+  ratingEl.textContent = formatStars(rating);
+  ratingEl.setAttribute('aria-label', `${rating} จาก 5 ดาว`);
+
+  const p = document.createElement('p');
+  p.textContent = message;
+
+  header.appendChild(strong);
+  header.appendChild(span);
+  div.appendChild(header);
+  div.appendChild(ratingEl);
+  div.appendChild(p);
+
+  commentList.prepend(div);
+}
+
+async function loadSavedComments() {
+  if (!commentList || !SCRIPT_URL || SCRIPT_URL.includes("วาง_URL_ของเว็บแอป_ตรงนี้")) return;
+
+  commentList.innerHTML = '<p class="comment-loading">กำลังโหลดความคิดเห็น...</p>';
+
+  try {
+    const response = await fetch(SCRIPT_URL);
+    const comments = await response.json();
+
+    commentList.innerHTML = '';
+    if (!Array.isArray(comments) || comments.length === 0) {
+      commentList.innerHTML = '<p class="comment-empty">ยังไม่มีความคิดเห็น เป็นคนแรกที่รีวิวได้เลยครับ</p>';
+      return;
+    }
+
+    comments.forEach(item => {
+      renderComment(
+        item.name || 'ผู้เข้าพัก',
+        item.comment || '',
+        item.timestamp || '',
+        item.rating || 5
+      );
+    });
+  } catch (error) {
+    commentList.innerHTML = '<p class="comment-error">ไม่สามารถโหลดความคิดเห็นได้ในขณะนี้</p>';
+  }
+}
+
+if (commentForm) {
+  commentForm.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const nameInput = document.getElementById('guest-name');
+    const messageInput = document.getElementById('guest-message');
+    const submitBtn = commentForm.querySelector('button[type="submit"]');
+
+    const name = nameInput ? nameInput.value.trim() : '';
+    const message = messageInput ? messageInput.value.trim() : '';
+    if (!name || !message) return;
+
+    const ratingToSend = Math.min(5, Math.max(1, Number(ratingInput?.value) || selectedRating || 5));
+
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('th-TH', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.dataset.originalText = submitBtn.textContent;
+      submitBtn.textContent = 'กำลังส่ง...';
+    }
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, comment: message, rating: ratingToSend })
+      });
+
+      renderComment(name, message, dateStr, ratingToSend);
+      if (nameInput) nameInput.value = '';
+      if (messageInput) messageInput.value = '';
+      selectedRating = 5;
+      if (ratingInput) ratingInput.value = '5';
+      paintStars(5);
+    } catch (error) {
+      alert('เกิดข้อผิดพลาดในการส่งข้อความ กรุณาลองใหม่อีกครั้งครับ');
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = submitBtn.dataset.originalText || 'ส่งความคิดเห็น';
+      }
+    }
+  });
+}
+
+paintStars(selectedRating);
+updateRoomStatusDisplay();
+loadSavedComments();
