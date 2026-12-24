@@ -223,45 +223,14 @@
 
 
 
-function doGet() {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  const data = sheet.getDataRange().getValues();
-  const comments = [];
-  
-  for (let i = 1; i < data.length; i++) {
-    if (data[i][1] && data[i][2]) {
-      comments.push({
-        timestamp: data[i][0],
-        name: data[i][1],
-        comment: data[i][2],
-        rating: Number(data[i][3]) || 5
-      });
-    }
-  }
-  
-  return ContentService
-    .createTextOutput(JSON.stringify(comments))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-
-function doPost(e) {
-  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-  const data = JSON.parse(e.postData.contents);
-  
-  // ตรวจสอบค่าดาวให้อยู่ในช่วง 1 - 5 ดาวเสมอ
-  let rating = Number(data.rating);
-  if (!Number.isFinite(rating) || rating < 1) rating = 1;
-  if (rating > 5) rating = 5;
-  rating = Math.round(rating);
-
-  sheet.appendRow([
-    new Date().toLocaleString('th-TH', { timeZone: 'Asia/Bangkok' }),
-    data.name,
-    data.comment,
-    rating
-  ]);
-  
-  return ContentService
-    .createTextOutput(JSON.stringify({ status: 'success' }))
-    .setMimeType(ContentService.MimeType.JSON);
-}
+<div class="rating-input" aria-label="ให้คะแนน 1 ถึง 5 ดาว">
+  <span class="rating-label">ให้คะแนน:</span>
+  <div class="star-picker" id="star-picker">
+    <button type="button" class="star-btn active" data-value="1" aria-label="1 ดาว">★</button>
+    <button type="button" class="star-btn active" data-value="2" aria-label="2 ดาว">★</button>
+    <button type="button" class="star-btn active" data-value="3" aria-label="3 ดาว">★</button>
+    <button type="button" class="star-btn active" data-value="4" aria-label="4 ดาว">★</button>
+    <button type="button" class="star-btn active" data-value="5" aria-label="5 ดาว">★</button>
+  </div>
+  <input type="hidden" id="guest-rating" name="rating" value="5">
+</div>
