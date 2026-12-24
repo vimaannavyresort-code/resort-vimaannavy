@@ -218,3 +218,50 @@
 </body>
 </html>
 
+
+
+
+
+
+function doGet() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const data = sheet.getDataRange().getValues();
+  const comments = [];
+  
+  for (let i = 1; i < data.length; i++) {
+    if (data[i][1] && data[i][2]) {
+      comments.push({
+        timestamp: data[i][0],
+        name: data[i][1],
+        comment: data[i][2],
+        rating: Number(data[i][3]) || 5
+      });
+    }
+  }
+  
+  return ContentService
+    .createTextOutput(JSON.stringify(comments))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const data = JSON.parse(e.postData.contents);
+  
+  // ตรวจสอบค่าดาวให้อยู่ในช่วง 1 - 5 ดาวเสมอ
+  let rating = Number(data.rating);
+  if (!Number.isFinite(rating) || rating < 1) rating = 1;
+  if (rating > 5) rating = 5;
+  rating = Math.round(rating);
+
+  sheet.appendRow([
+    new Date().toLocaleString('th-TH', { timeZone: 'Asia/Bangkok' }),
+    data.name,
+    data.comment,
+    rating
+  ]);
+  
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: 'success' }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
