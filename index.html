@@ -179,6 +179,17 @@
         <form id="comment-form" class="comment-form">
           <input type="text" id="guest-name" placeholder="ชื่อของคุณ" required>
           <textarea id="guest-message" rows="3" placeholder="เขียนความประทับใจหรือข้อเสนอแนะ..." required></textarea>
+        <div class="rating-input" aria-label="ให้คะแนน 1 ถึง 5 ดาว">
+          <span class="rating-label">ให้คะแนน:</span>
+            <div class="star-picker" id="star-picker">
+              <button type="button" class="star-btn active" data-value="1" aria-label="1 ดาว">★</button>
+              <button type="button" class="star-btn active" data-value="2" aria-label="2 ดาว">★</button>
+              <button type="button" class="star-btn active" data-value="3" aria-label="3 ดาว">★</button>
+              <button type="button" class="star-btn active" data-value="4" aria-label="4 ดาว">★</button>
+              <button type="button" class="star-btn active" data-value="5" aria-label="5 ดาว">★</button>
+            </div>
+          <input type="hidden" id="guest-rating" name="rating" value="5">
+        </div>
           <button type="submit" class="btn btn-primary">ส่งความคิดเห็น</button>
         </form>
 
@@ -222,15 +233,3 @@
 
 
 
-
-<div class="rating-input" aria-label="ให้คะแนน 1 ถึง 5 ดาว">
-  <span class="rating-label">ให้คะแนน:</span>
-  <div class="star-picker" id="star-picker">
-    <button type="button" class="star-btn active" data-value="1" aria-label="1 ดาว">★</button>
-    <button type="button" class="star-btn active" data-value="2" aria-label="2 ดาว">★</button>
-    <button type="button" class="star-btn active" data-value="3" aria-label="3 ดาว">★</button>
-    <button type="button" class="star-btn active" data-value="4" aria-label="4 ดาว">★</button>
-    <button type="button" class="star-btn active" data-value="5" aria-label="5 ดาว">★</button>
-  </div>
-  <input type="hidden" id="guest-rating" name="rating" value="5">
-</div>
